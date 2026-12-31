@@ -1,0 +1,307 @@
+/* ==========================================================================
+   UNLØCK — Direction artistique commune à toute la gamme
+   Version 1.0
+
+   Utilisation : copier ce fichier et le dossier fonts/ dans le logiciel,
+   puis <link rel="stylesheet" href="unlock.css">.
+   Pour la couleur propre au produit, redéfinir --accent (voir README.md).
+   ========================================================================== */
+
+/* ---------- Polices (embarquées : aucune connexion nécessaire) ---------- */
+@font-face {
+  font-family: "Orbitron";
+  src: url("fonts/Orbitron.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+/* ---------- Jetons de design ---------- */
+:root {
+  /* Fond et surfaces */
+  --u-bg: #05050a;
+  --u-panel: rgba(12, 12, 24, .78);
+  --u-field: rgba(0, 0, 0, .55);
+  --u-line: rgba(0, 240, 255, .22);
+  --u-line-soft: rgba(0, 240, 255, .12);
+
+  /* Néons de la gamme */
+  --u-cyan: #00f0ff;
+  --u-pink: #ff2a6d;
+  --u-yellow: #fcee0a;
+  --u-violet: #b026ff;
+  --u-green: #39ff88;
+  --u-orange: #ff9a1f;
+  --u-blue: #3d7bff;
+  --u-lime: #b6ff1a;
+  --u-magenta: #ff3df5;
+  --u-turquoise: #1affd5;
+  --u-indigo: #8a6bff;
+  --u-argent: #c0d4ff;
+  --u-corail: #ff6b4a;
+  --u-ambre: #ffc14d;
+  --u-lavande: #d59bff;
+  --u-ciel: #5cc8ff;
+  --u-eclair: #fff4a3;
+
+  /* Texte */
+  --u-text: #e6f7ff;
+  --u-muted: #6f86a3;
+  --u-faint: #45566d;
+
+  /* Couleur propre au produit (à redéfinir dans chaque logiciel) */
+  --accent: var(--u-cyan);
+
+  /* Typographie */
+  --u-display: "Orbitron", "Segoe UI", sans-serif;
+  --u-mono: "JetBrains Mono", Consolas, monospace;
+
+  /* Formes */
+  --u-cut: 14px;        /* coin coupé des panneaux */
+  --u-cut-sm: 10px;     /* coin coupé des boutons et sélecteurs */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: var(--u-bg);
+  color: var(--u-text);
+  font-family: var(--u-mono);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--u-pink); color: var(--u-bg); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--u-bg); }
+::-webkit-scrollbar-thumb { background: #1b2233; border: 2px solid var(--u-bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+.u-main { max-width: 880px; margin: 0 auto; padding: 48px 22px 80px; }
+
+/* ---------- Décor de fond ----------
+   <div class="u-bg"><div class="u-grid"></div></div>
+   <div class="u-scan"></div>                                            */
+.u-bg { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+.u-bg::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(176, 38, 255, .28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(0, 240, 255, .18), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(255, 42, 109, .25), transparent 70%);
+}
+.u-grid {
+  position: absolute; left: -50%; right: -50%; bottom: -10%; height: 60%;
+  background-image:
+    linear-gradient(rgba(255, 42, 109, .35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 42, 109, .35) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: bottom;
+  mask-image: linear-gradient(to top, #000 10%, transparent 90%);
+  animation: u-grid-move 4s linear infinite;
+}
+@keyframes u-grid-move { to { background-position: 0 60px, 0 0; } }
+.u-scan {
+  position: fixed; inset: 0; z-index: 50; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, .025) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+}
+
+/* ---------- Logo et en-tête ----------
+   <span class="u-tag">SYS.ONLINE // LOCAL</span>
+   <div class="u-brand">UNL<span class="u-o">O</span>CK<em>//</em></div>
+   <h1 class="u-title" data-text="OURTUBE">OURTUBE</h1>                    */
+.u-header { margin-bottom: 34px; }
+.u-tag {
+  display: inline-block; font-size: 11px; letter-spacing: .3em; color: var(--u-bg);
+  background: var(--u-yellow); padding: 3px 10px; margin-bottom: 14px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.u-brand {
+  font-family: var(--u-display); font-weight: 700; font-size: 15px;
+  letter-spacing: .32em; color: var(--u-text); margin-bottom: 6px;
+  text-shadow: 0 0 12px rgba(0, 240, 255, .4);
+}
+.u-brand em { font-style: normal; color: var(--u-pink); letter-spacing: .05em; }
+
+/* Le Ø de UNLØCK : un O traversé d'une barre néon (Orbitron n'a pas le glyphe Ø) */
+.u-o { position: relative; display: inline-block; }
+.u-o::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: .13em; height: 1.25em; border-radius: 1px;
+  background: var(--u-pink); box-shadow: 0 0 .35em var(--u-pink);
+  transform: translate(-50%, -50%) rotate(38deg);
+}
+
+.u-title {
+  position: relative; margin: 0; font-family: var(--u-display); font-weight: 900;
+  font-size: clamp(38px, 8vw, 68px); letter-spacing: .04em; line-height: 1;
+  text-shadow: 0 0 18px rgba(0, 240, 255, .55);
+}
+.u-title em { font-style: normal; color: var(--u-pink); text-shadow: 0 0 18px rgba(255, 42, 109, .8); }
+.u-title::before, .u-title::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+.u-title::before { color: var(--u-cyan); animation: u-glitch 3.5s infinite steps(1); clip-path: inset(0 0 60% 0); }
+.u-title::after  { color: var(--u-pink); animation: u-glitch 2.7s infinite reverse steps(1); clip-path: inset(55% 0 0 0); }
+@keyframes u-glitch {
+  0%, 88%, 100% { transform: none; opacity: 0; }
+  90% { transform: translate(-4px, 1px); opacity: .85; }
+  93% { transform: translate(4px, -2px); opacity: .85; }
+  96% { transform: translate(-2px, 0); opacity: .85; }
+}
+.u-sub { margin: 14px 0 0; color: var(--u-muted); font-size: 13px; letter-spacing: .08em; }
+.u-sub b { color: var(--u-cyan); font-weight: 400; }
+.u-caret { display: inline-block; width: 8px; height: 14px; background: var(--u-cyan); vertical-align: -2px; animation: u-blink 1s steps(1) infinite; }
+@keyframes u-blink { 50% { opacity: 0; } }
+
+/* ---------- Panneau à coins coupés ----------
+   <section class="u-panel">
+     <div class="u-label"><span class="u-idx">01</span> TITRE</div> …
+   </section>                                                             */
+.u-panel {
+  position: relative; margin-bottom: 22px; padding: 22px;
+  background: var(--u-panel);
+  backdrop-filter: blur(10px);
+  clip-path: polygon(var(--u-cut) 0, 100% 0, 100% calc(100% - var(--u-cut)), calc(100% - var(--u-cut)) 100%, 0 100%, 0 var(--u-cut));
+}
+.u-panel::before {
+  content: ""; position: absolute; inset: 0; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, var(--u-cyan), transparent 35%, transparent 65%, var(--u-pink));
+  clip-path: inherit;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.u-label {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 12px;
+  font-family: var(--u-display); font-size: 11px; letter-spacing: .28em; color: var(--u-cyan);
+}
+.u-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--u-line), transparent); }
+.u-label .u-idx { color: var(--u-pink); }
+.u-label > button, .u-label > .u-btn-ghost { order: 2; }
+
+/* ---------- Champ de saisie ----------
+   <div class="u-input"><span class="u-prompt">&gt;_</span><input …></div> */
+.u-input { position: relative; display: flex; align-items: center; }
+.u-input .u-prompt { position: absolute; left: 14px; color: var(--u-pink); font-weight: 600; pointer-events: none; }
+.u-input input {
+  width: 100%; padding: 16px 16px 16px 40px;
+  background: var(--u-field); color: var(--u-text);
+  border: 1px solid var(--u-line); outline: none;
+  font: 15px var(--u-mono); letter-spacing: .02em;
+  transition: border-color .2s, box-shadow .2s;
+}
+.u-input input::placeholder { color: #3b4a5e; }
+.u-input input:focus { border-color: var(--u-cyan); box-shadow: 0 0 0 1px var(--u-cyan), 0 0 24px rgba(0, 240, 255, .25); }
+
+/* ---------- Grand sélecteur (2 à 4 choix) ----------
+   <div class="u-modes"><button class="u-mode on" style="--c: var(--u-cyan)">…</button></div> */
+.u-modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.u-mode {
+  --c: var(--accent);
+  position: relative; padding: 16px; cursor: pointer; text-align: left;
+  background: rgba(0, 0, 0, .45); color: var(--u-muted);
+  border: 1px solid var(--u-line); font-family: var(--u-display);
+  clip-path: polygon(var(--u-cut-sm) 0, 100% 0, 100% calc(100% - var(--u-cut-sm)), calc(100% - var(--u-cut-sm)) 100%, 0 100%, 0 var(--u-cut-sm));
+  transition: all .2s;
+}
+.u-mode .u-ico { font-size: 22px; display: block; margin-bottom: 6px; }
+.u-mode .u-name { font-size: 15px; font-weight: 700; letter-spacing: .2em; }
+.u-mode .u-desc { font-family: var(--u-mono); font-size: 11px; margin-top: 4px; letter-spacing: 0; }
+.u-mode:hover { color: var(--u-text); border-color: var(--c); }
+.u-mode.on { color: var(--u-bg); background: var(--c); border-color: var(--c); box-shadow: 0 0 30px color-mix(in srgb, var(--c) 45%, transparent); }
+
+/* ---------- Puces de choix ----------
+   <div class="u-chips"><button class="u-chip on">MP3<small>universel</small></button></div> */
+.u-opt { margin-bottom: 18px; }
+.u-opt h3 { margin: 0 0 9px; font-size: 11px; font-weight: 400; letter-spacing: .2em; color: var(--u-muted); }
+.u-opt h3 small { letter-spacing: .05em; color: var(--u-faint); margin-left: 8px; }
+.u-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-chip {
+  padding: 9px 14px; cursor: pointer;
+  background: transparent; color: var(--u-text);
+  border: 1px solid rgba(230, 247, 255, .15);
+  font: 600 13px var(--u-mono); letter-spacing: .06em;
+  transition: all .15s;
+}
+.u-chip small { display: block; font-weight: 400; font-size: 10px; color: var(--u-muted); margin-top: 2px; }
+.u-chip:hover:not(:disabled) { border-color: var(--u-yellow); color: var(--u-yellow); }
+.u-chip.on { background: var(--u-yellow); color: var(--u-bg); border-color: var(--u-yellow); box-shadow: 0 0 18px rgba(252, 238, 10, .45); }
+.u-chip.on small { color: rgba(5, 5, 10, .7); }
+.u-chip:disabled { opacity: .25; cursor: not-allowed; }
+
+/* ---------- Interrupteur ----------
+   <label class="u-toggle"><input type="checkbox"><span class="u-sw"></span> Texte</label> */
+.u-toggle { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--u-muted); cursor: pointer; user-select: none; }
+.u-toggle input { display: none; }
+.u-toggle .u-sw { width: 36px; height: 18px; border: 1px solid var(--u-line); position: relative; transition: .2s; flex-shrink: 0; }
+.u-toggle .u-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; background: var(--u-muted); transition: .2s; }
+.u-toggle input:checked + .u-sw { border-color: var(--u-cyan); box-shadow: 0 0 10px rgba(0, 240, 255, .4); }
+.u-toggle input:checked + .u-sw::after { left: 20px; background: var(--u-cyan); }
+
+/* ---------- Boutons ----------
+   Action principale (une seule par écran) :
+   <button class="u-btn">EXÉCUTER<span class="u-summary">› détail</span></button>
+   Action secondaire : <button class="u-btn-ghost">OUVRIR</button>        */
+.u-btn {
+  position: relative; width: 100%; margin-top: 22px; padding: 18px; cursor: pointer;
+  border: none; color: var(--u-bg); background: var(--u-yellow);
+  font: 900 16px var(--u-display); letter-spacing: .3em;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  box-shadow: 0 0 30px rgba(252, 238, 10, .35);
+  transition: transform .1s, filter .2s;
+  overflow: hidden;
+}
+.u-btn::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: skewX(-20deg); animation: u-sheen 3s infinite;
+}
+@keyframes u-sheen { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+.u-btn:hover { filter: brightness(1.08); }
+.u-btn:active { transform: scale(.99); }
+.u-btn:disabled { filter: grayscale(1) brightness(.5); cursor: wait; }
+.u-btn .u-summary { display: block; font: 400 11px var(--u-mono); letter-spacing: .1em; margin-top: 4px; opacity: .75; }
+.u-btn.u-inline { width: auto; margin-top: 0; padding: 12px 26px; font-size: 13px; }
+
+.u-btn-ghost {
+  background: transparent; color: var(--u-muted); border: 1px solid var(--u-line);
+  font: 11px var(--u-mono); letter-spacing: .1em; padding: 5px 10px; cursor: pointer;
+  transition: color .15s, border-color .15s;
+}
+.u-btn-ghost:hover { color: var(--u-cyan); border-color: var(--u-cyan); }
+
+/* ---------- Barre de progression ----------
+   <div class="u-bar"><div style="width:40%"></div></div>
+   Variantes de couleur : style="--c: var(--u-pink)"                      */
+.u-bar { --c: var(--u-cyan); height: 4px; margin-top: 7px; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.u-bar > div {
+  height: 100%; transition: width .4s;
+  background: repeating-linear-gradient(45deg, var(--c) 0 8px, color-mix(in srgb, var(--c) 70%, #000) 8px 16px);
+  background-size: 200% 100%; animation: u-stripes .8s linear infinite;
+  box-shadow: 0 0 12px var(--c);
+}
+@keyframes u-stripes { to { background-position: -22.6px 0; } }
+
+/* ---------- Badges et lignes de liste ---------- */
+.u-badge { display: inline-block; font-size: 10px; padding: 1px 6px; border: 1px solid currentColor; color: var(--accent); letter-spacing: .05em; }
+.u-ext { flex: 0 0 48px; text-align: center; font: 700 10px var(--u-display); letter-spacing: .1em; padding: 4px 0; border: 1px solid currentColor; color: var(--accent); }
+.u-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px dashed var(--u-line-soft); font-size: 13px; animation: u-rise .3s ease-out; }
+.u-row:first-child { border-top: none; }
+.u-empty { color: var(--u-faint); font-size: 12px; letter-spacing: .08em; margin: 0; }
+.u-ok { color: var(--u-green); }
+.u-err { color: var(--u-pink); }
+.u-footer { text-align: center; color: #34445a; font-size: 11px; letter-spacing: .2em; margin-top: 30px; }
+
+/* ---------- Animations utilitaires ---------- */
+@keyframes u-rise { from { opacity: 0; transform: translateY(6px); } }
+.u-spin::before { content: "◢"; display: inline-block; animation: u-rot .6s linear infinite; color: var(--u-cyan); margin-right: 6px; }
+@keyframes u-rot { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

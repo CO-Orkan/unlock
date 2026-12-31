@@ -1,0 +1,18 @@
+Polices embarquées dans la DA UNLØCK
+=====================================
+
+Orbitron        © The Orbitron Project Authors (Matt McInerney)
+JetBrains Mono  © The JetBrains Mono Project Authors
+
+Les deux polices sont publiées sous la licence SIL Open Font License 1.1 :
+https://openfontlicense.org
+
+Elles peuvent être utilisées, embarquées et redistribuées librement dans
+des logiciels, y compris commerciaux. Seule restriction : ne pas les vendre
+seules, telles quelles.
+
+Fichiers : sous-ensemble « latin » (lettres accentuées françaises incluses),
+au format WOFF2 variable (toutes les graisses dans un seul fichier),
+récupérés depuis Google Fonts.
+Note : Orbitron ne contient pas le caractère « Ø ». Dans le logo, utiliser
+la classe .u-o (un O barré dessiné en CSS), voir README.md.
