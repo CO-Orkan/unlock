@@ -1,6 +1,6 @@
 {
   "protocole": 1,
-  "mis_a_jour": "2026-12-31T20:08:33Z",
+  "mis_a_jour": "2027-01-01T10:34:05Z",
   "produits": [
     {
       "id": "CONVERTOR",
@@ -96,14 +96,14 @@
     {
       "id": "OURTUBE",
       "name": "UNLØCK//OURTUBE",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "description": "Télécharge l'audio ou la vidéo d'un lien YouTube, sans compte.",
       "accent": "#00f0ff",
       "exe": "UNLOCK-OURTUBE.exe",
-      "taille": 87051088,
-      "sha256": "fa329f958aebe75305758199f92b692d052de29b94057f8c7f715f1da25db3fe",
-      "publie": "2026-12-31T20:32:02",
-      "paquet": "https://github.com/CO-Orkan/unlock/releases/download/OURTUBE-1.1.3/OURTUBE-1.1.3.zip",
+      "taille": 87058364,
+      "sha256": "7184136979515940580e9e4424e0c12a7b4ba402f526d7aac28557d3a92c679f",
+      "publie": "2027-01-01T11:32:53",
+      "paquet": "https://github.com/CO-Orkan/unlock/releases/download/OURTUBE-1.1.4/OURTUBE-1.1.4.zip",
       "icone": "icons/OURTUBE.png"
     },
     {
